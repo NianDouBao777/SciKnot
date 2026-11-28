@@ -1,0 +1,67 @@
+# 文件重要性分级与文献两级制
+
+> 本文件只规定一件事:重要性如何分、文献如何分两级。
+> 适用范围:所有文件类型(论文、概念、实体、主题、项目、实验、数据集、会议期刊等)。
+
+## 一、重要性分级(全局,适用于所有页面类型)
+| 级别 | 含义 | 判定参考 |
+| :--- | :--- | :--- |
+| A | 核心:当前研究方向的支柱 | 反复精读、被多页引用、直接支撑自己的论文/课题 |
+| B | 重要:与方向有实质关联 | 精读过,影响方法选择、baseline 或写作 |
+| C | 一般:了解性泛读 | 背景知识、备查资料 |
+
+- 所有 Wiki 页面 frontmatter 必须包含 `importance: A|B|C`。
+- 判级由智能体在摄入时初判,人类可随时调整;有争议时从低不从高。
+
+## 二、文献两级制
+| 层级 | 定义 | 存储形式 | importance |
+| :--- | :--- | :--- | :--- |
+| 活跃(active) | 与现有研究方向关联、常访问的文献 | 每篇一个完整摘要页 `Wiki/Papers/{真实标题}.md` | 必须有(A/B/C) |
+| 非活跃(inactive) | 不常访问、与现有方向无关联的文献 | 无独立页;仅在 `Wiki/Papers/inactive-index.md` 一行概述(标题+出处+一句话,提升检索速度) | 无 |
+
+## 三、升降级规则
+- **降级**:周 lint 报告对 `last_used` 距今超过 @INACTIVE_M@ 个月的活跃文献给出降级建议 → 人类确认 → 智能体执行:
+  1. 摘要页移入 `Wiki/Papers/archive/`,frontmatter 的 activity 改为 inactive;
+  2. 在 `Wiki/Papers/inactive-index.md` 增加一行概述(Bibkey|标题|出处|一句话概述|源卡路径);
+  3. 更新 index/log。
+- **升级**:人类确认某篇需要重新启用 → 智能体执行:
+  1. 从 archive/ 恢复完整页到 `Wiki/Papers/`;
+  2. 删除 inactive-index.md 对应行;
+  3. 补 `importance` 与 `last_used`。
+- **智能体不得自行降级或升级,必须经人类确认。**
+
+## 四、last_used 维护
+- 查询工作流中,智能体读取某论文页时,若其 `last_used` 距今超过 @LASTUSED_D@ 天,则更新为当天日期。
+- 该字段用于活跃度判断,不参与任何自动决策。
+
+## 五、遗忘机制(三层遗忘阶梯)
+
+> 科研知识库的遗忘 = **降置信、降曝光、留线索**,永不删除;一切遗忘可逆、可审计、可回忆。
+> 被推翻的结论与旧方法本身就是科研素材(related work 素材、baseline、思想史脉络),遗忘的目标是保持"可检索的记忆",不是抹除。
+
+| 层级 | 名称 | 动作 | 载体 |
+| :--- | :--- | :--- | :--- |
+| 软遗忘 | 注意力遗忘 | 页面淡出主导航与前沿动态,保留可检索 | hot.md / index 的 Legacy 节 / Dataview 权重 |
+| 中遗忘 | 归档 | 摘出活跃区,留一行概述线索 | 文献两级制(第二节)+ archive/ + inactive-index |
+| 硬遗忘 | 知识废弃 | 标注 superseded + 降置信,保留页面 | `status: superseded` + `> [!superseded]` callout + confidence: low |
+
+### 触发信号(时间只是辅助)
+1. **时效老化**:freshness 与年龄不符、被引用 ≥2 次但来源全为 aging/classic → lint G 节;
+2. **被推翻/被超越**:新来源与库中已有结论矛盾 → 标注 contradiction / 走 superseded 流程(lint A 节);
+3. **研究方向漂移**:项目关闭(status=done)或方向转移 → observe 提案:复核相关概念/论文页活跃性;
+4. **last_used 超期**:仅作辅助信号。**importance=A 的文献豁免降级建议;importance=B/C 的文献降级阈值放宽为 @INACTIVE_BC_M@ 个月**。
+
+### 软遗忘(legacy)
+- 概念页 `status: active|legacy`(字段定义见 frontmatter-schema.md 0.2 节);方向转移或已被新页取代时,人类确认后置 legacy;
+- legacy 页:build 时淡出 `Wiki/index.md` 簇主线、归入 Legacy 节;仍可检索、可引用、可随时升回 active;
+- 论文页的软遗忘由两级制(activity)表达,不使用 legacy。
+
+### 硬遗忘(superseded)
+- 结论被推翻/方法被取代的页面(含论文页):人类确认后置 `status: superseded`,正文顶部加 `> [!superseded]` callout(注明被哪篇/哪项工作推翻 + 日期),相关断言标 `confidence: low`;
+- superseded 页保留在库中;@LINT_SCHEDULE@ lint 将 superseded 清单汇总进研究机会清单(**被推翻处 = 研究缺口**);
+- 触发来源:observe 识别"新来源推翻旧结论" → L2 提案;人类确认后 maintain 执行。
+
+### 遗忘审计
+- 一切遗忘(降级/升级、legacy/superseded 变更)必须经人类确认;
+- 归档内容必须可发现:archive/ 与 inactive-index 一致性、legacy 页在 index 有迹可循(lint I 节);
+- 遗忘操作永不删除页面;执行细节见 maintain/observe 技能与 lint-checklist I 节。

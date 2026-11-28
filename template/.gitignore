@@ -1,0 +1,17 @@
+# 系统
+.DS_Store
+Thumbs.db
+# Obsidian 机器状态(不提交)
+.obsidian/workspace*.json
+.obsidian/plugins/
+.obsidian/cache/
+.obsidian/logs/
+# 个人附件与二进制(只保留占位)
+Raw/Files/*
+!Raw/Files/.gitkeep
+# 草稿
+Drafts/
+
+# Python
+__pycache__/
+*.pyc
