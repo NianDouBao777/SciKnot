@@ -9,3 +9,6 @@ __pycache__/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# gh 等工具的本机状态目录
+.local/
