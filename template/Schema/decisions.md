@@ -63,6 +63,7 @@
 | :--- | :--- | :--- |
 | S8-1 | venue 自动检查 | 摄入新论文时自动检查 venue:Wiki 无记录则搜索并创建 venue 页,**只填级别(tier)与大致截稿节奏(cadence)两项**;cadence 查不到 → 留空,@LINT_SCHEDULE@ lint 提示用户;不编造 |
 | S8-2 | 概念四维化 | 概念页改为研究决策单元:concept_type=problem(解决的问题)/method(创新点)/algorithm(算法特点)/limitation(局限性),必填“对科研方向选择的意义”;limitation 概念由@LINT_SCHEDULE@ lint 汇总进研究机会清单 |
+| S8-3 | 实验页状态字段 | 实验运行状态用 `experiment_status`(planned/running/done/failed);全局 `status` 专表遗忘状态(active/legacy/superseded),两者不复用(模板 experiment-note.md 同步) |
 
 ## 七、治理机制决策(S9:遗忘/覆盖度/场景技能/安全协议/拓扑/拐点/插件)
 | 编号 | 决策 | 结论 |
@@ -81,11 +82,12 @@
 | S10-1 | 规则作用域 | AGENTS.md 及全部引用规则(Schema/、.agents/skills/、scripts/ 契约)仅在本知识库根目录内生效,目录外不适用;@if:scheduled @AGENT@ 自动化 lint 定时任务绑定本知识库为唯一执行根目录@endif:scheduled |
 | S10-2 | lint 遗留问题滚动 | 新增 Wiki/Logs/lint-issues.md 遗留问题清单;lint 前静默复核验收判据、已处理移出(记入"已解决"节)、未处理带入下次报告("跟踪中"节,含滞留周数);规则见 lint-checklist M 节;wiki_tool.py NAV_NAMES 收录该文件 |
 
-## 九、报告与阅读深度决策(S11 / C)
+## 九、报告、阅读深度与 Idea 页决策(S11 / C)
 | 编号 | 决策 | 结论 |
 | :--- | :--- | :--- |
 | S11-1 | 周报格式改版 | Wiki Health Report 改为中文可读版:总评 + 一句话结论 → "需要你确认 / 跟踪中 / 本周新发现 / 已解决"四节 → 建议下一步 → 技术明细折叠区;每条 ≤2 行、确认项 ≤5 条、正文 ≤60 行;用户只读前三节。规则见 lint-checklist H 节与 lint 技能输出纪律 |
 | S11-2 | idea_stage 与 status 分离 | `idea_stage`(seed/exploring/validated/committed/parked/abandoned)描述想法成熟度;全局 `status`(active/legacy/superseded)仍表示页面遗忘状态,两者不复用 |
+| S11-3 | Idea 页类型 | 新增 `Wiki/Ideas/` + tag `idea`:一 idea 一页(不是一对话一页),对话/会议原文进 `Wiki/Logs/meetings/`;字段见 frontmatter-schema.md §9,模板 `_templates/idea-note.md`;lint 校验 `idea_stage` 合法性与 `novelty_claim/kill_criteria/next_action` 非空 |
 @if:depth-auto | C1 | 阅读深度判定 | 默认由智能体按“读前三问”自行判定筛读/精读/批判;用户明确要求时以用户要求为准,不自行更改 @endif:depth-auto@if:!depth-auto | C1 | 阅读深度判定 | 阅读深度由用户明确指定;未指定时默认筛读,并在摘要页提示可要求精读/批判读 @endif:!depth-auto |
 @if:method-focus | C2 | 方法部分着重展开 | 解读论文时方法部分是重点:§5 方法详解任何阅读深度都必须展开到“能讲清机制”的程度,不得三句话带过(结构 A–E 见模板 paper-note.md;流程规则见 paper-ingest SKILL.md);筛读填 A–D、精读补 E、批判补复现级细节;已有论文页同步按此补强 @endif:method-focus |
 

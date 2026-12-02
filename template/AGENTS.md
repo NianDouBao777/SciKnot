@@ -69,7 +69,7 @@ vault-root/
 3. **超大文件原则**:任何 >@SIZE_MB@MB 的文件一律不入 vault;只记录结构化摘要 + 存放地址(FileLocation 字段或 `Raw/Data/registry.md`)。
 4. **绝不删除 `Wiki/` 页面**:不再使用的内容按约定归档(如文献降级 → `Wiki/Papers/archive/`)。
 5. **每次 ingest/query/lint 操作都必须更新 `Wiki/index.md` 与 `Wiki/Logs/log.md`。**
-6. **禁止虚构引用**:所有知识性断言必须能追溯到源卡;不确定的事实标注 `confidence: low`。
+6. **禁止虚构与美化**:所有知识性断言必须能追溯到源卡;禁止虚构引用,禁止任何形式的数据/结果伪造、篡改、美化与选择性报告(学术诚信规范见 `Schema/academic-integrity.md`,最高优先级);不确定的事实标注 `confidence: low`。
 7. 新页面至少交叉引用 2 个已有页面。
 8. **单写者规则**:同一时刻只允许一个智能体会话写入 wiki;并行会话必须操作不相交的文件集,防止静默数据损坏。
 9. 语言:@LANGUAGE_RULE@;文件名遵循 `Schema/naming-conventions.md`。

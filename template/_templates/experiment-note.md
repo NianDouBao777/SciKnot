@@ -2,7 +2,7 @@
 tags: ["experiment"]
 importance: B
 project: ""            # 所属项目页标题(必填,保证实验可归因)
-status: planned          # planned|running|done|failed
+experiment_status: planned   # planned|running|done|failed(注意:全局 status 专表遗忘状态,不可复用;见 decisions S8-3)
 hypothesis: ""          # 一句话假设(可证伪)
 date: <% tp.date.now("YYYY-MM-DD") %>
 created: <% tp.date.now("YYYY-MM-DD") %>
