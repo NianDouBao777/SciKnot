@@ -139,7 +139,7 @@ SciKnot 是「蓝本」,不是「成品」。研究领域、用哪个智能体�
 
 把下面这段话发给你的智能体(任意支持工具调用与本地文件访问的编码代理,DeepSeek Harness / Claude Code / Codex CLI 等均可),其余交给它:
 
-> 请阅读 https://github.com/PADUSSICTY/SciKnot 这个仓库的 README 与 customize.example.yaml,
+> 请阅读 https://github.com/NianDouBao777/SciKnot 这个仓库的 README 与 customize.example.yaml,
 > 然后逐项与我确认定制化清单(研究领域、主用智能体、是否用 Zotero、git 远端策略、Obsidian 插件、
 > 全部阈值参数等),帮我写好 customize.yaml,运行 bootstrap 生成我的科研知识库,
 > 最后告诉我如何把它设为工作区并开始使用。

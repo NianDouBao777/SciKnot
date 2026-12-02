@@ -1,6 +1,6 @@
 # @VAULT_NAME@ —— @FIELD_ZH@科研知识库 · 构建档案
 
-> 本知识库由 [SciKnot 蓝本](https://github.com/PADUSSICTY/SciKnot)(知识库构建蓝本)按定制化清单(customize.yaml)生成;
+> 本知识库由 [SciKnot 蓝本](https://github.com/NianDouBao777/SciKnot)(知识库构建蓝本)按定制化清单(customize.yaml)生成;
 > 生成后由使用方维护:一切机制与参数的说明见 `Schema/decisions.md` 与蓝本仓库的 docs/。
 
 ## 目录策略
@@ -15,7 +15,7 @@
 ## 参考来源
 - Karpathy LLM Wiki Stack:https://github.com/ScrapingArt/Karpathy-LLM-Wiki-Stack
 - wanderloots LLM Wiki Core Setup:https://github.com/wanderloots-tutorials/vibe-coding/blob/main/wanderloots-llm-wiki-core-setup-v1.0.0.md
-- SciKnot 蓝本(本库的构建源):https://github.com/PADUSSICTY/SciKnot
+- SciKnot 蓝本(本库的构建源):https://github.com/NianDouBao777/SciKnot
 
 ## 阶段划分(按序推进)
 | 阶段 | 内容 | 状态 |
