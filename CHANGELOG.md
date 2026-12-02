@@ -6,6 +6,9 @@
 - 新增非论文类判级机制:两段式判级法 + 六类判据表(Schema/importance-grading.md 六);
 - 新增决策 S8-3:实验页运行状态字段改名 `experiment_status`,与全局遗忘状态 `status` 分离(模板 experiment-note.md 同步);
 - 新增决策 S11-3:Idea 页类型登记(一 idea 一页、对话原文进 Logs/meetings/、idea_stage 状态机字段)。
+- 新增按需记忆存取机制(Schema/memory-access.md):冷启动四件套、候选召回→只读候选、会话内页清单、跨会话记忆=知识库本体;AGENTS.md 新增 §12;
+- 新增文件关系四态审查(Schema/file-relation.md):全新/重复/扩展/矛盾;矛盾显式提示用户裁决(P0);铁律 7 扩展;lint 新增 O 节(周审计)+ 季度全量复查;frontmatter 新增 entry_relation/conflicts_with;
+- 新增语义索引层设计(Schema/embedding-index.md):可选 L4 加速层,.local/index/ 缓存、失败回退、确定性核心不变;thresholds 新增 conflict_remind_weeks/read_budget_pages/recall_top_k。
 
 ## [0.1.1] - 2026-11-28
 

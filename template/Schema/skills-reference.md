@@ -7,7 +7,7 @@
 | 技能 | 触发示例 | 产出 |
 | :--- | :--- | :--- |
 | llm-wiki-ingest | “读一下/整理/入库”+ 文件或链接 | 源卡 + @INGEST_MIN@–@INGEST_MAX@ 页编译 |
-| llm-wiki-query | 领域相关问题,默认先查库 | 带 wikilink/置信度/时效/覆盖度提示的答案 |
+| llm-wiki-query | 领域相关问题,默认先查库 | 按需读取(候选召回→只读候选):带 wikilink/置信度/时效/覆盖度提示的答案 |
 | llm-wiki-lint | “检查/体检/整理检查” | Wiki Health Report(中文可读版:需确认/跟踪/仅告知/已解决;@LINT_SCHEDULE@定时提醒) |
 | llm-wiki-maintain | “归档/降级/升级/清理/同步” | 升降级、遗忘执行(legacy/superseded)、索引重建、失败恢复 |
 | llm-wiki-observe | 始终开启,每轮对话后自检 | 静默归档(L1)/ 提案归档(L2,含遗忘提案) |
@@ -35,3 +35,8 @@
 | frontier-scan(追新) | “X 方向最新进展 / 追新” | 簇前沿动态更新 + freshness 复核 |
 | repro-scaffold(复现) | “整理配置 / 复现这篇 / 搭实验” | 实验页骨架(衔接 experiment-log) |
 | paper-review(审稿) | “帮我审这篇 / 审稿视角” | 按 venue 标准的结构化 review |
+
+## 机制配套(按需记忆 / 文件关系 / 语义索引)
+- 按需记忆存取:Schema/memory-access.md(冷启动四件套 + 候选召回→只读候选 + 会话内页清单);
+- 文件关系四态审查:Schema/file-relation.md(全新/重复/扩展/矛盾;矛盾显式提示用户裁决);
+- 语义索引层(可选 L4):Schema/embedding-index.md(.local/index/ 缓存,失败回退关键词检索)。

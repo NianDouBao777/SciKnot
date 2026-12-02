@@ -52,7 +52,10 @@
 | frontmatter 字段定义与 freshness 判级 | L3 Schema/frontmatter-schema.md |
 | 命名 / bibkey / 日期 / 禁止字符 | L3 Schema/naming-conventions.md |
 | 重要性分级与文献两级制 | L3 Schema/importance-grading.md |
-| lint 检查项 A–M | L3 Schema/lint-checklist.md |
+| 按需记忆与上下文管理 | L3 Schema/memory-access.md |
+| 文件关系四态审查 | L3 Schema/file-relation.md |
+| 语义索引层契约 | L3 Schema/embedding-index.md |
+| lint 检查项 A–O | L3 Schema/lint-checklist.md |
 | 命令契约与门禁序列 | L3 Schema/command-reference.md |
 | 触发识别与操作流程 | 技能层 .agents/skills/* |
 | 已敲定决策 Q/D/S | L3 Schema/decisions.md |

@@ -20,6 +20,7 @@ when_to_use: 始终开启,每轮对话后自检;也可被显式调用(“把刚�
 - 对话产出跨来源的综述性理解或 gap 分析 → 提案新建 synthesis 页;
 - 某概念被提及 ≥3 次但无页面 → 提案新建 concept 页;
 - 对话中出现新的规则/约束(用户说“以后都要…/以后不许…”)→ 按 `Schema/rule-routing.md` 四步路由,一句话提案:“建议放 X,原因:危险约束/静态规范/操作流程”,人类确认后落盘并在 decisions.md 登记;
+- 新内容与库内结论矛盾 → **必须提案提示用户裁决**(P0,见 `Schema/file-relation.md`):双方 `> [!contradiction]` + `conflicts_with` 互指,不静默采信任一方;
 - 对话中/新来源显示库中某结论已被推翻或取代 → 提案:将该页置 `status: superseded` + `> [!superseded]` callout + 降置信(硬遗忘);
 - 用户表示方向转移/不再关注某方向 → 提案:相关概念页置 legacy(软遗忘);project 页 status=done 时联动复核相关页面活跃性。
 

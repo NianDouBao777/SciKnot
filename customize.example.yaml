@@ -161,6 +161,9 @@ thresholds:
   pages_per_ingest_max: 15      # 一次摄入建/更页面数上限
   max_iron_laws: 12             # AGENTS.md 核心铁律条数上限
   max_agents_lines: 220         # AGENTS.md 全文行数上限
+  conflict_remind_weeks: 2      # 矛盾未裁决提醒阈值:超 N 周列入周报"需确认"
+  read_budget_pages: 5          # 按需记忆:单轮最多读知识页数
+  recall_top_k: 8               # 候选召回上限(关键词/向量召回)
 
 reading:
   # 论文阅读框架。当前支持 12-step(源知识库的 12 步框架 + 三遍读法分层)。

@@ -97,3 +97,10 @@
 - 大课题名称与在写的论文(Projects 种子;蓝本已按清单 big_projects 生成);
 - 仓库是否推远端(当前约定:@REMOTE_STRATEGY@);
 - archive/ 的 index 生成策略(随 build 一并生成)。
+
+## 十一、上下文记忆与文件关系决策(M)
+| 编号 | 决策 | 结论 |
+| :--- | :--- | :--- |
+| M1 | 按需记忆存取 | 会话冷启动只读规则+导航四件套(AGENTS/overview/hot/index);知识页一律“候选召回 → 只读候选”(候选 ≤@TOP_K@ 条、单轮读页 ≤@READ_BUDGET@ 页);会话内“已读页+一句话要点”草稿不落盘;跨会话记忆=知识库本体,禁止碎片记忆文件。细则见 Schema/memory-access.md |
+| M2 | 文件关系四态审查 | 新文件/新内容入库前判定全新/重复/扩展/矛盾(file-relation.md);矛盾必须显式提示用户裁决、双方 [!contradiction]+conflicts_with 互指、未裁决不得删除任一方;周 lint O 节审计(未裁决超 @CONFLICT_W@ 周列入“需确认”),季度复核全量复查。铁律 7 同步扩展 |
+| M3 | 语义索引层(可选 L4) | embedding 索引存 .local/index/(gitignore),≥100 页建议启用;契约:只读 Wiki/ 与 Raw/Sources/、只写 .local/index/、失败回退关键词检索;wiki_tool.py 保持纯标准库,索引由宿主工具承担(qmd 等)。细则见 Schema/embedding-index.md |

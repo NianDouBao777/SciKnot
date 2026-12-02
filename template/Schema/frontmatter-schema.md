@@ -41,6 +41,10 @@
 - 概念页 `status: legacy` 时,build 自动将其淡出 `Wiki/index.md` 簇主线(归入 Legacy 节);
 - status 变更一律需人类确认;详见 importance-grading.md 第五节。
 
+## 0.3 文件关系字段(entry_relation / conflicts_with)
+- `entry_relation`(可选,入库时判定):new | duplicate | extension | conflict,记录该页入库时的四态判定(见 file-relation.md);
+- `conflicts_with`(可选,数组):与本页存在未裁决矛盾的页面互指列表,**必须成对互指**;矛盾裁决解除后移除;
+- 两者不参与 importance/遗忘判断,仅用于关系审计(lint O 节)。
 ## 1. 源卡 Raw/Sources/Papers/{bibkey}.md(等)
 ```yaml
 ---

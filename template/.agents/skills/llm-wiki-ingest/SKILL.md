@@ -28,6 +28,7 @@ when_to_use: 用户带来新来源并希望进入知识库时;触发词见下。
 7. git 提交(若有):`ingest: {标题}`。
 
 ## 科研优化
+- **四态关系判定**:入库前按 `Schema/file-relation.md` 判定全新/重复/扩展/矛盾;矛盾 → 双方 `> [!contradiction]` + `conflicts_with` 互指 + **显式提示用户裁决**;判定结果写 log 并记 `entry_relation`;
 - **时效性必填**:源卡 `freshness` 必填(frontier/current/aging/classic,判级见 `Schema/frontmatter-schema.md`),`date_published` 尽量精确到日;
 - **claim↔证据表必填**:论文摘要页第 7 节必须建 claim↔证据映射,不能只写“作者做了什么”;
 - **与我研究的关联**:摘要页第 1 节“我读它的目的”与第 12 节“与我研究的结合点”必须填,否则提醒用户;

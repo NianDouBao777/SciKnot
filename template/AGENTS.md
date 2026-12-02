@@ -54,6 +54,7 @@ vault-root/
 │   ├── Questions/         ← 开放问题(可选)
 │   └── Logs/{log.md, lint-issues.md, meetings/, weekly/}
 ├── Schema/                ← L3 规则文件
+├── .local/index/          ← 语义索引缓存(可选 L4,gitignore;见 Schema/embedding-index.md)
 ├── _templates/            ← 页面模板
 ├── .agents/skills/        ← 技能(17 个,见第 6 节)
 ├── scripts/               ← 确定性工具
@@ -70,7 +71,7 @@ vault-root/
 4. **绝不删除 `Wiki/` 页面**:不再使用的内容按约定归档(如文献降级 → `Wiki/Papers/archive/`)。
 5. **每次 ingest/query/lint 操作都必须更新 `Wiki/index.md` 与 `Wiki/Logs/log.md`。**
 6. **禁止虚构与美化**:所有知识性断言必须能追溯到源卡;禁止虚构引用,禁止任何形式的数据/结果伪造、篡改、美化与选择性报告(学术诚信规范见 `Schema/academic-integrity.md`,最高优先级);不确定的事实标注 `confidence: low`。
-7. 新页面至少交叉引用 2 个已有页面。
+7. 新页面/新内容入库前先做四态关系判定(全新/重复/扩展/矛盾,见 `Schema/file-relation.md`);矛盾必须显式提示用户裁决,不得静默覆盖或删除任何一方;新页面至少交叉引用 2 个已有页面。
 8. **单写者规则**:同一时刻只允许一个智能体会话写入 wiki;并行会话必须操作不相交的文件集,防止静默数据损坏。
 9. 语言:@LANGUAGE_RULE@;文件名遵循 `Schema/naming-conventions.md`。
 10. 性能工具(qmd、Obsidian CLI 等)失败、空返回或挂起超过 10 秒时,回退到标准工具(rg/grep、read、write),不允许中断工作流。
@@ -106,17 +107,19 @@ vault-root/
 
 ### 6.1 摄入(llm-wiki-ingest)
 任何“带来新来源并希望进入知识库”的信号(读一下/整理/总结/归档/入库+文件或链接)即触发。
-流程:建源卡(必填时效性)→ 按 12 步与用户讨论(论文)→ 建/更 @INGEST_MIN@–@INGEST_MAX@ 页 → 更新 index/log → 门禁 → 提交。@if:zotero 用户从 Zotero 拖入 PDF 时,用 `zotero_sync.py locate` 定位原文真实路径记入 FileLocation;摄入完成后移除 Staging 副本。@endif:zotero
+流程:建源卡(必填时效性)→ 按 12 步与用户讨论(论文)→ 建/更 @INGEST_MIN@–@INGEST_MAX@ 页 → 更新 index/log → 门禁 → 提交。
+入库前做四态关系判定(全新/重复/扩展/矛盾;矛盾必须提示用户裁决,见 `Schema/file-relation.md`)。@if:zotero 用户从 Zotero 拖入 PDF 时,用 `zotero_sync.py locate` 定位原文真实路径记入 FileLocation;摄入完成后移除 Staging 副本。@endif:zotero
 详见 `.agents/skills/llm-wiki-ingest/SKILL.md`。
 
 ### 6.2 查询(llm-wiki-query)
 与领域相关的问题**一律先查 wiki 再回答**。回答带 [[wikilink]]、置信度与时效性提示;
 核心结论仅由 aging/classic 来源支撑时,主动提示检索新进展。库覆盖度未达标(源卡 <@COVER_SRC@,见 decisions.md S9-2)时,回答附“覆盖不足”提示。
+查询执行“候选召回 → 只读候选”:单轮读页 ≤@READ_BUDGET@ 页、召回候选 ≤@TOP_K@ 条;语义索引可选(见 `Schema/memory-access.md`、`Schema/embedding-index.md`)。
 详见 `.agents/skills/llm-wiki-query/SKILL.md`。
 
 ### 6.3 体检(llm-wiki-lint,@LINT_SCHEDULE@)
 “检查/体检/整理检查”即触发。按 `Schema/lint-checklist.md` 执行,输出 Wiki Health Report
-(含时效性扫描与降级建议;降级只提示不自动执行)。
+(含时效性扫描、文件关系审查与降级建议;降级只提示不自动执行)。
 遗留问题滚动机制:上次报告未处理的问题由本次体检静默复核(不逐条询问用户),已处理移出、未处理带入本次报告的"跟踪中"节(见 lint-checklist M 节与 `Wiki/Logs/lint-issues.md`)。
 详见 `.agents/skills/llm-wiki-lint/SKILL.md`。
 
@@ -128,7 +131,7 @@ vault-root/
 详见 `.agents/skills/llm-wiki-observe/SKILL.md`。
 
 ### 6.5 维护(llm-wiki-maintain)
-人类确认 lint 建议后,或“归档/降级/升级/清理/同步”即触发:升降级、时效性季度复核、索引重建、失败恢复。
+人类确认 lint 建议后,或“归档/降级/升级/清理/同步”即触发:升降级、时效性季度复核(含文件关系全量复查)、矛盾裁决执行、索引重建与语义索引刷新、失败恢复。
 详见 `.agents/skills/llm-wiki-maintain/SKILL.md`。
 
 ### 6.6 科研技能
@@ -189,3 +192,9 @@ python3 scripts/wiki_tool.py source-lint
 - vault 内部引用一律 `[[wikilink]]`,禁止用标准 markdown 链接,保证 Obsidian 图谱拓扑;
 - 外部来源(论文/数据集)必须对应源卡或注册表条目,页面 `sources` 字段指向源卡路径;
 - Obsidian 专有格式(.canvas/.base/frontmatter 语法)遵循 obsidian-skills 约定。
+
+## 12. 按需记忆、文件关系与语义索引
+
+- **按需记忆存取**(`Schema/memory-access.md`):冷启动只读规则与导航四件套;知识页一律“候选召回 → 只读候选”(单轮 ≤@READ_BUDGET@ 页);会话内页清单不落盘;跨会话记忆=知识库本体;
+- **文件关系审查**(`Schema/file-relation.md`):新内容入库前判定全新/重复/扩展/矛盾;矛盾必须显式提示用户裁决(铁律 7);每周 lint O 节审计 + 每季度全量复查;
+- **语义索引层**(`Schema/embedding-index.md`):可选 L4 加速层(≥100 页建议启用),索引存 `.local/index/`,失败自动回退关键词检索,确定性核心不变。

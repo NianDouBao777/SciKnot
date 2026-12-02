@@ -12,8 +12,9 @@ when_to_use: 用户提问时;与领域相关的问题默认先查库。
 - 明显与库无关的闲聊/编程问题不触发,按正常对话处理(但仍运行 observe 自检)。
 
 ## 工作流
-1. 读 `Wiki/index.md` 定位主题簇;用 `search-catalog` 定位页面(优先 frontier/current 来源);
-2. 读相关页面(论文页 `last_used` 距上次 >@LASTUSED_D@ 天则更新为当天);
+0. **冷启动导航**(仅本会话首次):读 `Wiki/overview.md` + `Wiki/hot.md` + `Wiki/index.md`(只读导航层,不读知识页正文;见 memory-access.md);
+1. **候选召回**:经 `search-catalog`(或语义索引,见 embedding-index.md)召回 ≤@TOP_K@ 条候选,按 freshness/importance 排序(优先 frontier/current 来源);
+2. **只读候选**:单轮读页 ≤@READ_BUDGET@ 页,超出 → 列出候选清单按需扩读;读过的页(论文页 `last_used` 距上次 >@LASTUSED_D@ 天则更新为当天);
 3. 回答:用 [[wikilink]] 引用;给出置信度;注明证据来源的时效性;
 4. **时效性义务**:若核心结论仅由 aging/classic 来源支撑,主动提示“该结论基于 X 年前的工作,建议检索近 @FRONTIER_M@ 个月新进展;需要我帮你搜 arXiv 吗?”;
 5. **归档联动**:回答后运行 llm-wiki-observe 自检(见该技能);
