@@ -5,6 +5,7 @@
 
 **SciKnot 是什么?** 一套与领域无关、与具体内容无关的「知识库构建蓝本」:填一张定制化清单,跑一条命令,
 你就拥有一座由智能体(任意支持工具调用与本地文件访问的编码代理)维护、会每周自我体检、永不丢失知识的个人科研知识库。
+计算机领域深度适配版详见[SciKnot-ccfa-skills](https://github.com/NianDouBao777/SciKnot-ccfa-skills)
 
 当前版本:v0.1.0;Unreleased 已加入按需记忆存取、文件关系四态审查与语义索引层(见 [CHANGELOG.md](CHANGELOG.md))。
 
@@ -69,6 +70,7 @@ SciKnot 是「蓝本」,不是「成品」。研究领域、用哪个智能体�
 装哪些 Obsidian 插件、所有阈值参数(大文件上限/覆盖度门槛/时效年限/铁律条数……)——
 全部写进一张带注释的 customize.yaml,由生成器 bootstrap.py 渲染成**你自己的**知识库。
 渲染完成后,生成器会用库自带的工具跑一遍完整维护门禁——**出生即健康**。
+对比完全封装好的各种软件,本项目高度的定制化和灵活的可调整性,可以让知识库在使用中逐渐长成最适合你的形状。
 
 ### ⑤ 按需记忆存取(上下文只装当前任务需要的)
 
@@ -139,7 +141,7 @@ SciKnot 是「蓝本」,不是「成品」。研究领域、用哪个智能体�
 
 ### 路径 A:交给智能体(最省事)
 
-把下面这段话发给你的智能体(任意支持工具调用与本地文件访问的编码代理,DeepSeek Harness / Claude Code / Codex CLI 等均可),其余交给它:
+只需要准备两个工具:首先是任意支持工具调用与本地文件访问的编码代理,DeepSeek Harness / Claude Code / Codex CLI 等均可;其次是Obsidian。把下面这段话发给你的智能体,其余交给它:
 
 > 请阅读 https://github.com/NianDouBao777/SciKnot 这个仓库的 README 与 customize.example.yaml,
 > 然后逐项与我确认定制化清单(研究领域、主用智能体、是否用 Zotero、git 远端策略、Obsidian 插件、
